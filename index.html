@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <title>Magical Mexico</title>
+    <link href="./pages/index.css" rel="stylesheet" />
+  </head>
+
+  <body class="site">
+    <div class="site__wrapper">
+      <!-- THIS IS THE HEADER: Shows the logo of the website -->
+      <header class="banner site__section">
+        <img
+          alt="Magical Mexico Logo"
+          class="banner__logo"
+          src="./images/logo-mexico.jpeg"
+        />
+      </header>
+
+      <!-- THIS IS THE MAIN CONTENT: contains the traveler profile and the gallery of places -->
+      <main class="main-content">
+        <!-- Traveler profile: here we see the profile picture, the traveler's name, a short bio, 
+             and buttons to edit profile or add new places -->
+        <section class="traveler-profile site__section">
+          <img
+            class="traveler-profile__image"
+            src="./images/ellic.jpeg"
+            alt="Avatar"
+          />
+          <div class="traveler-profile__details">
+            <h1 class="traveler-profile__name">Kevin Olivo</h1>
+            <button
+              id="button-edit"
+              class="traveler-profile__edit-btn"
+            ></button>
+            <p class="traveler-profile__bio">Quiere Abuelas</p>
+          </div>
+          <button class="traveler-profile__add-place-btn"></button>
+        </section>
+
+        <!-- Places gallery: this is an empty list at the start, 
+             but it will be filled with place cards (images + titles) -->
+        <section class="places-gallery site__section">
+          <ul class="places-gallery__list"></ul>
+        </section>
+      </main>
+
+      <!-- FOOTER: small text at the bottom, shows the © of the website -->
+      <footer class="footer site__section">
+        <p class="footer__text">© Magical Mexico</p>
+      </footer>
+
+      <!-- MODAL Add New Place: a popup that appears when the user wants to add a new place.
+           It includes a form with fields for title and image URL. -->
+      <div class="modal" id="modal-add-place">
+        <div class="modal__content">
+          <button class="modal__close"></button>
+          <h3 class="modal__title">Add New Place</h3>
+          <form class="modal__form" id="form-new-place">
+            <label
+              ><input id="place-title" placeholder="Title" required
+            /></label>
+            <label
+              ><input id="place-image-url" placeholder="Image URL" required
+            /></label>
+            <button type="submit">Create</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MODAL Edit Profile: a popup that lets the user change their name and bio -->
+      <div class="modal" id="modal-edit-profile">
+        <div class="modal__content">
+          <button class="modal__close"></button>
+          <h3 class="modal__title">Edit Profile</h3>
+          <form class="modal__form" id="form-edit-profile">
+            <label
+              ><input id="edit-name" placeholder="Your Name" required
+            /></label>
+            <label
+              ><input id="edit-bio" placeholder="Your Bio" required
+            /></label>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MODAL Image View: opens when clicking on a place image.
+           It shows the picture in large size with a caption below. -->
+      <div class="modal" id="modal-image-view">
+        <div class="modal_content modal_content_content_image">
+          <button class="modal__close"></button>
+          <img class="modal__image" src="#" />
+          <p class="modal__caption"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE Place Card: this is the model for each place card.
+         It has an image, a title, a delete button, and a like button. 
+         JavaScript will copy this template to add new places. -->
+    <template id="template-place-card">
+      <li class="place-card">
+        <img class="place-card__image" src="#" alt="" />
+        <button class="place-card__delete-button"></button>
+        <div class="place-card__description">
+          <h2 class="place-card__title"></h2>
+          <button class="place-card__like-button"></button>
+        </div>
+      </li>
+    </template>
+  </body>
+
+  <!-- JavaScript file: controls interactivity (open/close modals, 
+       add new places, edit profile, like/delete places, etc.) -->
+  <script src="./scripts/script.js"></script>
+</html>
